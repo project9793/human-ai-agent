@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "30889001874",
+    "project_id": "human-ai-4820a",
+    "storage_bucket": "human-ai-4820a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:30889001874:android:c1cd5dec2964dbdf24374b",
+        "android_client_info": {
+          "package_name": "com.advancedagent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDArYNPY9m3FvFDmQAPBZLQDZvFA1gKqrM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

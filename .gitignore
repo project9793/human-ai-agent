@@ -1,0 +1,8 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+backend/.venv/
+backend/__pycache__/
+backend/.env
+# app/google-services.json is committed so CI can build the APK
