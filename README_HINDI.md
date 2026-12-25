@@ -39,9 +39,9 @@ Health: `http://127.0.0.1:8000/health`
 ## Android सेटअप
 1. Android Studio में project खोलें।
 2. `app/google-services.json` जोड़ें।
-3. `MainActivity.kt` में `BASE_URL` सेट करें:
-   - Emulator: `http://10.0.2.2:8000/`
-   - Physical phone: PC का LAN IP, जैसे `http://192.168.1.5:8000/` (एक ही Wi-Fi)
+3. App में सबसे ऊपर **Server URL** field में backend address सेट करें (Set बटन दबाएँ, फ़ोन में सेव रहता है):
+   - Emulator: `http://10.0.2.2:8000/` (default)
+   - Physical phone: PC का LAN IP, जैसे `http://192.168.1.5:8000/` (फ़ोन और PC एक ही Wi-Fi पर)
 4. Gradle Sync करें और ऐप Run करें।
 
 ## APK

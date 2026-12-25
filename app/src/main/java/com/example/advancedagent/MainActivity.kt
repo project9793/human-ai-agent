@@ -26,8 +26,11 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     companion object {
-        // Emulator: 10.0.2.2. Physical phone: use your PC's LAN IP.
-        private const val BASE_URL = "http://10.0.2.2:8000/"
+        // Default is the emulator address. On a physical phone set your PC's LAN IP
+        // in the Server URL field of the app (saved on the device).
+        private const val DEFAULT_BASE_URL = "http://10.0.2.2:8000/"
+        private const val PREFS_NAME = "human_ai_prefs"
+        private const val KEY_BASE_URL = "base_url"
         private const val AUDIO_PERMISSION = 501
     }
 
@@ -35,6 +38,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var inputText: EditText
     private lateinit var statusText: TextView
     private lateinit var chatScroll: ScrollView
+    private lateinit var serverUrlInput: EditText
+    private var baseUrl: String = DEFAULT_BASE_URL
     private var recognizer: SpeechRecognizer? = null
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -48,7 +53,13 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         inputText = findViewById(R.id.inputText)
         statusText = findViewById(R.id.statusText)
         chatScroll = findViewById(R.id.chatScroll)
+        serverUrlInput = findViewById(R.id.serverUrlInput)
         tts = TextToSpeech(this, this)
+
+        baseUrl = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+            .getString(KEY_BASE_URL, DEFAULT_BASE_URL) ?: DEFAULT_BASE_URL
+        serverUrlInput.setText(baseUrl)
+        findViewById<Button>(R.id.saveUrlButton).setOnClickListener { saveBaseUrl() }
 
         findViewById<Button>(R.id.sendButton).setOnClickListener {
             val message = inputText.text.toString().trim()
@@ -82,7 +93,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun requestGemini(message: String): String {
-        val conn = (URL(BASE_URL + "chat").openConnection() as HttpURLConnection)
+        val conn = (URL(baseUrl + "chat").openConnection() as HttpURLConnection)
         try {
             conn.requestMethod = "POST"
             conn.connectTimeout = 20000
@@ -99,6 +110,19 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         } finally {
             conn.disconnect()
         }
+    }
+
+    private fun saveBaseUrl() {
+        var url = serverUrlInput.text.toString().trim()
+        if (url.isEmpty()) url = DEFAULT_BASE_URL
+        if (!url.startsWith("http://") && !url.startsWith("https://")) url = "http://$url"
+        if (!url.endsWith("/")) url = "$url/"
+        baseUrl = url
+        serverUrlInput.setText(url)
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+            .putString(KEY_BASE_URL, url).apply()
+        Toast.makeText(this, "Server URL saved", Toast.LENGTH_SHORT).show()
+        statusText.text = "Server: $url"
     }
 
     private fun saveMessage(role: String, text: String) {
